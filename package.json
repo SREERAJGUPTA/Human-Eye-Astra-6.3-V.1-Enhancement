@@ -1,0 +1,30 @@
+{
+  "name": "oculis-atelier",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Oculis Atelier - How light becomes sight. Sakura Atelier interactive human eye anatomy and optical physics exhibition.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "assets": "node scripts/build-sakura-assets.mjs",
+    "typecheck": "tsc --noEmit",
+    "test:core": "vitest run tests/core",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/three": "^0.188.0",
+    "playwright": "^1.66.1",
+    "sharp": "^0.35.6",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "@fontsource-variable/fraunces": "^5.3.2",
+    "@fontsource-variable/manrope": "^5.3.2",
+    "three": "^0.188.0"
+  }
+}

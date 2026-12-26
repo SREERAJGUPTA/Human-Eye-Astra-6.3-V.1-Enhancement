@@ -1,0 +1,130 @@
+{
+  "tag": "codex",
+  "timestamp": "2026-12-25T10:04:26.855Z",
+  "subpathBaseUrl": "http://127.0.0.1:54760/Human-Eye-Anatony-Physics/",
+  "consoleErrors": [],
+  "pageErrors": [],
+  "failedRequests": [],
+  "overflowFailures": [],
+  "darkThemeViolations": [],
+  "interactionChecks": [
+    {
+      "name": "OS dark-mode immunity (Sakura Light surfaces)",
+      "pass": true,
+      "detail": "Audited 10 major surfaces; violations=0"
+    },
+    {
+      "name": "Hero virtual illumination pupil reflex",
+      "pass": true,
+      "detail": "Before=\"Pupil 4.1 mm · 13.4 mm²\" -> Bright=\"Pupil 2.4 mm · 4.6 mm²\""
+    },
+    {
+      "name": "Dissect direct pointer drag separation",
+      "pass": true,
+      "detail": "explodedSeparation=0.465 after horizontal stage drag"
+    },
+    {
+      "name": "Dissect Explode button reaches 100%",
+      "pass": true,
+      "detail": "explodedSeparation=1"
+    },
+    {
+      "name": "Component inspection opens & restores saved separation on Return",
+      "pass": true,
+      "detail": "inspectorOpen=true, restoredSep=0.480"
+    },
+    {
+      "name": "Step-by-step ray construction controls",
+      "pass": true,
+      "detail": "Prev->9, ShowAll->10"
+    },
+    {
+      "name": "Scientific solvers (F=50cm -> -2.00 D, N=50cm/R=25cm -> +2.00 D)",
+      "pass": true,
+      "detail": "Myopia P=-2.00 D, Reading P=+2.00 D"
+    }
+  ],
+  "contrastAudits": [
+    {
+      "name": "01_hero_1440x900",
+      "checked": 20,
+      "failures": []
+    },
+    {
+      "name": "02_dissect_0pct_intact",
+      "checked": 40,
+      "failures": []
+    },
+    {
+      "name": "05_dissect_100pct_full_exploded",
+      "checked": 47,
+      "failures": []
+    },
+    {
+      "name": "06_dissect_selected_lens",
+      "checked": 54,
+      "failures": []
+    },
+    {
+      "name": "07_focus_ray_studio",
+      "checked": 59,
+      "failures": []
+    },
+    {
+      "name": "08_correct_myopia",
+      "checked": 43,
+      "failures": []
+    },
+    {
+      "name": "09_correct_hypermetropia_compare",
+      "checked": 43,
+      "failures": []
+    },
+    {
+      "name": "10_retina_fundus",
+      "checked": 42,
+      "failures": []
+    },
+    {
+      "name": "11_perception_pathway_cvd",
+      "checked": 32,
+      "failures": []
+    },
+    {
+      "name": "12_experiments_challenges_discoveries",
+      "checked": 24,
+      "failures": []
+    }
+  ],
+  "screenshots": [
+    "01_hero_1440x900",
+    "02_dissect_0pct_intact",
+    "03_dissect_horizontal_section",
+    "04_dissect_45pct_half_exploded",
+    "05_dissect_100pct_full_exploded",
+    "06_dissect_selected_lens",
+    "07_focus_ray_studio",
+    "07b_focus_thin_lens_and_derivation",
+    "08_correct_myopia",
+    "09_correct_hypermetropia_compare",
+    "09b_correct_4view_quad",
+    "10_retina_fundus",
+    "10b_retina_tissue_4k",
+    "10c_retina_photoreceptor_lab",
+    "11_perception_pathway_cvd",
+    "12_experiments_challenges_discoveries",
+    "vp_1920x1080_hero",
+    "vp_1920x1080_dissect_100",
+    "vp_1366x768_hero",
+    "vp_1366x768_dissect_100",
+    "vp_1280x720_hero",
+    "vp_1280x720_dissect_100",
+    "vp_768x1024_hero",
+    "vp_768x1024_dissect_100",
+    "vp_390x844_hero",
+    "vp_390x844_mobile_nav_open",
+    "vp_390x844_dissect_exploded",
+    "vp_390x844_ray_studio",
+    "vp_390x844_correct"
+  ]
+}

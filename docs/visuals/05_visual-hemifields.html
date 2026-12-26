@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>05_visual-hemifields</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 960px; height: 640px; background: #FFFFFF; overflow: hidden; }
+  svg { display: block; width: 960px; height: 640px; }
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640">
+  
+  <defs>
+    <style>
+      .t-h1 { font: 600 18px/1.25 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #111111; }
+      .t-sec { font: 600 13px/1.2 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #111111; }
+      .t-lbl { font: 500 11.5px/1.25 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #111111; font-variant-numeric: tabular-nums; }
+      .t-sub { font: 400 11px/1.25 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #575B5F; font-variant-numeric: tabular-nums; }
+      .t-acc { font: 600 11.5px/1.25 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #1D5A8A; font-variant-numeric: tabular-nums; }
+      .t-gold { font: 600 11.5px/1.25 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #8F6412; font-variant-numeric: tabular-nums; }
+      .t-warm { font: 600 11.5px/1.25 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #A6421E; font-variant-numeric: tabular-nums; }
+      .halo { paint-order: stroke; stroke: #FFFFFF; stroke-width: 4.5px; stroke-linejoin: round; }
+      .axis { stroke: #C6CCD2; stroke-width: 1; stroke-dasharray: 4 3; }
+      .hair { stroke: #D8DCE0; stroke-width: 1; }
+      .ray { stroke: #111111; stroke-width: 1.65; fill: none; }
+      .ray-acc { stroke: #1D5A8A; stroke-width: 1.65; fill: none; }
+      .ray-warm { stroke: #A6421E; stroke-width: 1.65; fill: none; }
+      .backproj { stroke: #1D5A8A; stroke-width: 1.4; stroke-dasharray: 6 4; fill: none; }
+      .extrap { stroke: #6C7278; stroke-width: 1.35; stroke-dasharray: 2 3; fill: none; }
+      .eye-outline { stroke: #575B5F; stroke-width: 1.5; fill: none; }
+      .lens-glass { fill: #EDF3F7; fill-opacity: 0.7; stroke: #1D5A8A; stroke-width: 1.5; }
+      .bio-lens { fill: #F2F4F6; stroke: #575B5F; stroke-width: 1.4; }
+    </style>
+    <marker id="arr-k" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 1 2 L 8 5 L 1 8 z" fill="#111111"/>
+    </marker>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 1 2 L 8 5 L 1 8 z" fill="#1D5A8A"/>
+    </marker>
+    <marker id="arr-w" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 1 2 L 8 5 L 1 8 z" fill="#A6421E"/>
+    </marker>
+  </defs>
+  <rect width="960" height="640" fill="#FFFFFF"/>
+
+  <text x="40" y="38" class="t-h1">Nasal fibres cross so each visual hemifield reaches the opposite cortex</text>
+  <line x1="40" y1="52" x2="920" y2="52" class="hair"/>
+
+  <!-- Convention notice cleanly placed in open top-left header line, zero overlap -->
+  <text x="40" y="72" class="t-sub">Superior view (looking down from above · viewer-left = subject-left)</text>
+
+  <!-- Visual Field Hemifield Bars (shifted down to y ~ 112 for generous headroom) -->
+  <path d="M 150 132 Q 315 100 476 112" stroke="#1D5A8A" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M 484 112 Q 645 100 810 132" stroke="#A6421E" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <line x1="474" y1="112" x2="486" y2="112" stroke="#111111" stroke-width="1.8"/>
+  <line x1="480" y1="106" x2="480" y2="118" stroke="#111111" stroke-width="1.8"/>
+  <text x="480" y="96" text-anchor="middle" class="t-lbl">Fixation point</text>
+
+  <text x="290" y="100" text-anchor="middle" class="t-acc">Left visual hemifield</text>
+  <text x="670" y="100" text-anchor="middle" class="t-warm">Right visual hemifield</text>
+
+  <!-- Blind spot indicators (~15 deg temporal in each monocular field, clear of rays) -->
+  <circle cx="222" cy="121" r="4" fill="#FFFFFF" stroke="#1D5A8A" stroke-width="1.8"/>
+  <text x="195" y="152" text-anchor="end" class="t-sub">Left-eye blind spot (~15° temporal)</text>
+  <line x1="220" y1="125" x2="201" y2="145" stroke="#575B5F" stroke-width="0.9"/>
+
+  <circle cx="738" cy="121" r="4" fill="#FFFFFF" stroke="#A6421E" stroke-width="1.8"/>
+  <text x="765" y="152" text-anchor="start" class="t-sub">Right-eye blind spot (~15° temporal)</text>
+  <line x1="740" y1="125" x2="759" y2="145" stroke="#575B5F" stroke-width="0.9"/>
+
+  <!-- DRAW EYE GLOBES FIRST so optical rays pass visibly THROUGH cornea & lens onto the retinas! -->
+  
+    <circle cx="375" cy="252" r="48" fill="#FFFFFF" stroke="#575B5F" stroke-width="1.6"/>
+    <path d="M 351 210 Q 375 192 399 210" fill="#EDF3F7" stroke="#575B5F" stroke-width="1.4"/>
+    <ellipse cx="375" cy="224" rx="15" ry="6" class="bio-lens"/>
+    <path d="M 333 236 A 45 45 0 0 0 373 297" fill="none" stroke="#A6421E" stroke-width="4.5" stroke-linecap="round"/>
+    <path d="M 377 297 A 45 45 0 0 0 417 236" fill="none" stroke="#1D5A8A" stroke-width="4.5" stroke-linecap="round"/>
+    <circle cx="391" cy="295" r="3.5" fill="#C69A32" stroke="#FFFFFF" stroke-width="1"/>
+  
+    <circle cx="585" cy="252" r="48" fill="#FFFFFF" stroke="#575B5F" stroke-width="1.6"/>
+    <path d="M 561 210 Q 585 192 609 210" fill="#EDF3F7" stroke="#575B5F" stroke-width="1.4"/>
+    <ellipse cx="585" cy="224" rx="15" ry="6" class="bio-lens"/>
+    <path d="M 543 236 A 45 45 0 0 0 583 297" fill="none" stroke="#A6421E" stroke-width="4.5" stroke-linecap="round"/>
+    <path d="M 587 297 A 45 45 0 0 0 627 236" fill="none" stroke="#1D5A8A" stroke-width="4.5" stroke-linecap="round"/>
+    <circle cx="569" cy="295" r="3.5" fill="#C69A32" stroke="#FFFFFF" stroke-width="1"/>
+  
+
+  <!-- OPTICAL LIGHT RAYS PASSING THROUGH LENSES ONTO EXACT HEMIRETINAS -->
+  <line x1="295" y1="114" x2="411.7" y2="274.4" stroke="#1D5A8A" stroke-width="1.4" stroke-dasharray="5 3" marker-end="url(#arr-b)"/>
+  <line x1="295" y1="114" x2="626.2" y2="239.6" stroke="#1D5A8A" stroke-width="1.4" stroke-dasharray="5 3" marker-end="url(#arr-b)"/>
+  <line x1="665" y1="114" x2="548.3" y2="274.4" stroke="#A6421E" stroke-width="1.4" stroke-dasharray="5 3" marker-end="url(#arr-w)"/>
+  <line x1="665" y1="114" x2="333.8" y2="239.6" stroke="#A6421E" stroke-width="1.4" stroke-dasharray="5 3" marker-end="url(#arr-w)"/>
+
+  <circle cx="295" cy="114" r="3.5" fill="#1D5A8A"/>
+  <circle cx="665" cy="114" r="3.5" fill="#A6421E"/>
+
+  <!-- Eye & Hemiretina direct labels -->
+  <text x="315" y="246" text-anchor="end" class="t-sec">Left eye</text>
+  <text x="315" y="276" text-anchor="end" class="t-warm">Temporal retina</text>
+  <text x="431" y="276" text-anchor="start" class="t-acc halo">Nasal</text>
+
+  <text x="645" y="246" text-anchor="start" class="t-sec">Right eye</text>
+  <text x="529" y="276" text-anchor="end" class="t-warm halo">Nasal</text>
+  <text x="645" y="276" text-anchor="start" class="t-acc">Temporal retina</text>
+
+  <!-- NEURAL PATHWAYS -->
+  <path d="M 349 292 C 360 340, 390 360, 422 382 C 385 408, 336 422, 336 458"
+        stroke="#A6421E" stroke-width="2.6" fill="none"/>
+  <path d="M 336 472 C 310 498, 305 516, 340 536" stroke="#A6421E" stroke-width="2.6" fill="none" marker-end="url(#arr-w)"/>
+
+  <path d="M 571 297 C 565 335, 520 360, 480 382 C 430 406, 362 424, 356 458"
+        stroke="#A6421E" stroke-width="2.6" fill="none"/>
+  <path d="M 356 472 C 360 494, 368 514, 364 536" stroke="#A6421E" stroke-width="2.6" fill="none" marker-end="url(#arr-w)"/>
+
+  <path d="M 611 292 C 600 340, 570 360, 538 382 C 575 408, 624 422, 624 458"
+        stroke="#1D5A8A" stroke-width="2.6" fill="none"/>
+  <path d="M 624 472 C 650 498, 655 516, 620 536" stroke="#1D5A8A" stroke-width="2.6" fill="none" marker-end="url(#arr-b)"/>
+
+  <path d="M 389 297 C 395 335, 440 360, 480 382 C 530 406, 598 424, 604 458"
+        stroke="#1D5A8A" stroke-width="2.6" fill="none"/>
+  <path d="M 604 472 C 600 494, 592 514, 596 536" stroke="#1D5A8A" stroke-width="2.6" fill="none" marker-end="url(#arr-b)"/>
+
+  <ellipse cx="480" cy="382" rx="28" ry="13" fill="none" stroke="#8F6412" stroke-width="1.2" stroke-dasharray="3 2"/>
+  <text x="480" y="362" text-anchor="middle" class="t-gold halo">Optic chiasm</text>
+  <text x="480" y="408" text-anchor="middle" class="t-sub halo">Only nasal fibres cross</text>
+
+  <ellipse cx="346" cy="460" rx="24" ry="12" fill="#F6F7F8" stroke="#575B5F" stroke-width="1.4"/>
+  <text x="312" y="464" text-anchor="end" class="t-lbl">Left LGN</text>
+  <text x="312" y="446" text-anchor="end" class="t-sub">Left optic tract</text>
+
+  <ellipse cx="614" cy="460" rx="24" ry="12" fill="#F6F7F8" stroke="#575B5F" stroke-width="1.4"/>
+  <text x="648" y="464" text-anchor="start" class="t-lbl">Right LGN</text>
+  <text x="648" y="446" text-anchor="start" class="t-sub">Right optic tract</text>
+
+  <path d="M 275 540 Q 350 576 450 554" fill="none" stroke="#A6421E" stroke-width="3.5" stroke-linecap="round"/>
+  <text x="355" y="578" text-anchor="middle" class="t-warm">Left visual cortex (V1)</text>
+  <text x="355" y="593" text-anchor="middle" class="t-sub">Receives right visual hemifield</text>
+
+  <path d="M 510 554 Q 610 576 685 540" fill="none" stroke="#1D5A8A" stroke-width="3.5" stroke-linecap="round"/>
+  <text x="605" y="578" text-anchor="middle" class="t-acc">Right visual cortex (V1)</text>
+  <text x="605" y="593" text-anchor="middle" class="t-sub">Receives left visual hemifield</text>
+
+  <text x="318" y="334" text-anchor="end" class="t-sub">Left optic nerve</text>
+  <text x="642" y="334" text-anchor="start" class="t-sub">Right optic nerve</text>
+  <text x="295" y="505" text-anchor="end" class="t-sub">Optic radiations</text>
+  <text x="665" y="505" text-anchor="start" class="t-sub">Optic radiations</text>
+
+  <line x1="40" y1="603" x2="920" y2="603" class="hair"/>
+  <line x1="40" y1="622" x2="72" y2="622" stroke="#575B5F" stroke-width="1.35" stroke-dasharray="5 3"/>
+  <text x="80" y="626" class="t-sub">Dashed: optical light rays</text>
+  <line x1="230" y1="622" x2="262" y2="622" stroke="#111111" stroke-width="2.4"/>
+  <text x="270" y="626" class="t-sub">Solid: neural axons (RGC → LGN → V1)</text>
+  <circle cx="500" cy="622" r="3.5" fill="#C69A32"/>
+  <text x="510" y="626" class="t-sub">Optic disc (no photoreceptors)</text>
+  <text x="920" y="626" text-anchor="end" class="t-sub">Retinotopic neural map, not an internal screen</text>
+</svg>
+</body>
+</html>

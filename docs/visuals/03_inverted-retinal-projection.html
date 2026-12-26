@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>03_inverted-retinal-projection</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 960px; height: 640px; background: #FFFFFF; overflow: hidden; }
+  svg { display: block; width: 960px; height: 640px; }
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640">
+  
+  <defs>
+    <style>
+      .t-h1 { font: 600 18px/1.25 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #111111; }
+      .t-sec { font: 600 13px/1.2 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #111111; }
+      .t-lbl { font: 500 11.5px/1.25 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #111111; font-variant-numeric: tabular-nums; }
+      .t-sub { font: 400 11px/1.25 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #575B5F; font-variant-numeric: tabular-nums; }
+      .t-acc { font: 600 11.5px/1.25 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #1D5A8A; font-variant-numeric: tabular-nums; }
+      .t-gold { font: 600 11.5px/1.25 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #8F6412; font-variant-numeric: tabular-nums; }
+      .t-warm { font: 600 11.5px/1.25 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #A6421E; font-variant-numeric: tabular-nums; }
+      .halo { paint-order: stroke; stroke: #FFFFFF; stroke-width: 4.5px; stroke-linejoin: round; }
+      .axis { stroke: #C6CCD2; stroke-width: 1; stroke-dasharray: 4 3; }
+      .hair { stroke: #D8DCE0; stroke-width: 1; }
+      .ray { stroke: #111111; stroke-width: 1.65; fill: none; }
+      .ray-acc { stroke: #1D5A8A; stroke-width: 1.65; fill: none; }
+      .ray-warm { stroke: #A6421E; stroke-width: 1.65; fill: none; }
+      .backproj { stroke: #1D5A8A; stroke-width: 1.4; stroke-dasharray: 6 4; fill: none; }
+      .extrap { stroke: #6C7278; stroke-width: 1.35; stroke-dasharray: 2 3; fill: none; }
+      .eye-outline { stroke: #575B5F; stroke-width: 1.5; fill: none; }
+      .lens-glass { fill: #EDF3F7; fill-opacity: 0.7; stroke: #1D5A8A; stroke-width: 1.5; }
+      .bio-lens { fill: #F2F4F6; stroke: #575B5F; stroke-width: 1.4; }
+    </style>
+    <marker id="arr-k" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 1 2 L 8 5 L 1 8 z" fill="#111111"/>
+    </marker>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 1 2 L 8 5 L 1 8 z" fill="#1D5A8A"/>
+    </marker>
+    <marker id="arr-w" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 1 2 L 8 5 L 1 8 z" fill="#A6421E"/>
+    </marker>
+  </defs>
+  <rect width="960" height="640" fill="#FFFFFF"/>
+
+  <text x="40" y="42" class="t-h1">Two optical meridians invert the crane in both transverse axes</text>
+  <line x1="40" y1="56" x2="920" y2="56" class="hair"/>
+
+  <text x="40" y="84" class="t-sec">Vertical meridian (side view, Y–Z)</text>
+  <text x="565" y="84" text-anchor="end" class="t-sub">Up (+Y) maps to inferior retina (−Y)</text>
+  <line x1="65" y1="195" x2="545" y2="195" class="axis"/>
+
+  <ellipse cx="345" cy="195" rx="10" ry="52" class="bio-lens"/>
+  <path d="M 491 135 Q 511 195 491 255" stroke="#575B5F" stroke-width="2" fill="none"/>
+
+  
+    <polyline points="114,141 345,167 505,233" class="ray-warm"/>
+    
+  
+    <polyline points="114,141 345,195 505,233" class="ray-warm"/>
+    <path d="M 114.0 141.0 L 217.9 165.3" class="ray-warm" marker-end="url(#arr-w)"/>
+  
+    <polyline points="114,141 345,223 505,233" class="ray-warm"/>
+    
+  
+
+  
+    <polyline points="114,217 345,173 505,180" class="ray-acc" stroke-opacity="0.85"/>
+    
+  
+    <polyline points="114,217 345,195 505,180" class="ray-acc" stroke-opacity="0.85"/>
+    <path d="M 114.0 217.0 L 217.9 207.1" class="ray-acc" marker-end="url(#arr-b)"/>
+  
+    <polyline points="114,217 345,217 505,180" class="ray-acc" stroke-opacity="0.85"/>
+    
+  
+
+  <circle cx="114" cy="141" r="5" fill="#A6421E" stroke="#FFFFFF" stroke-width="1.2"/>
+  <text x="104" y="145" text-anchor="end" class="t-warm">1 (+30 mm)</text>
+  <rect x="109.5" y="212.5" width="9" height="9" fill="#1D5A8A" stroke="#FFFFFF" stroke-width="1.2"/>
+  <text x="104" y="221" text-anchor="end" class="t-acc">2 (−12 mm)</text>
+
+  <circle cx="505" cy="233" r="4.5" fill="#A6421E" stroke="#FFFFFF" stroke-width="1.2"/>
+  <text x="514" y="237" class="t-warm">1′ (−2.00 mm)</text>
+  <rect x="501" y="176" width="8" height="8" fill="#1D5A8A" stroke="#FFFFFF" stroke-width="1.2"/>
+  <text x="514" y="184" class="t-acc">2′ (+0.80 mm)</text>
+
+  <text x="345" y="133" text-anchor="middle" class="t-sub">Optics (A = 5.582 D)</text>
+  <text x="505" y="129" text-anchor="middle" class="t-sub">Retina</text>
+
+  <line x1="40" y1="312" x2="575" y2="312" class="hair"/>
+
+  <text x="40" y="340" class="t-sec">Horizontal meridian (top-down view, X–Z)</text>
+  <text x="565" y="340" text-anchor="end" class="t-sub">Right (+X, down) maps to left retina (−X, up)</text>
+  <line x1="65" y1="445" x2="545" y2="445" class="axis"/>
+
+  <ellipse cx="345" cy="445" rx="10" ry="52" class="bio-lens"/>
+  <path d="M 491 385 Q 511 445 491 505" stroke="#575B5F" stroke-width="2" fill="none"/>
+
+  
+    <polyline points="114,485 345,419 505,417" class="ray-warm"/>
+    
+  
+    <polyline points="114,485 345,445 505,417" class="ray-warm"/>
+    <path d="M 114.0 485.0 L 217.9 467.0" class="ray-warm" marker-end="url(#arr-w)"/>
+  
+    <polyline points="114,485 345,471 505,417" class="ray-warm"/>
+    
+  
+
+  
+    <polyline points="114,409 345,423 505,470" class="ray-acc" stroke-opacity="0.85"/>
+    
+  
+    <polyline points="114,409 345,445 505,470" class="ray-acc" stroke-opacity="0.85"/>
+    <path d="M 114.0 409.0 L 217.9 425.2" class="ray-acc" marker-end="url(#arr-b)"/>
+  
+    <polyline points="114,409 345,467 505,470" class="ray-acc" stroke-opacity="0.85"/>
+    
+  
+
+  <circle cx="114" cy="485" r="5" fill="#A6421E" stroke="#FFFFFF" stroke-width="1.2"/>
+  <text x="104" y="489" text-anchor="end" class="t-warm">1 (+20 mm R)</text>
+  <rect x="109.5" y="404.5" width="9" height="9" fill="#1D5A8A" stroke="#FFFFFF" stroke-width="1.2"/>
+  <text x="104" y="413" text-anchor="end" class="t-acc">2 (−18 mm L)</text>
+
+  <circle cx="505" cy="417" r="4.5" fill="#A6421E" stroke="#FFFFFF" stroke-width="1.2"/>
+  <text x="514" y="421" class="t-warm">1′ (−1.33 mm L)</text>
+  <rect x="501" y="466" width="8" height="8" fill="#1D5A8A" stroke="#FFFFFF" stroke-width="1.2"/>
+  <text x="514" y="474" class="t-acc">2′ (+1.20 mm R)</text>
+
+  <line x1="608" y1="74" x2="608" y2="575" class="hair"/>
+
+  <text x="630" y="84" class="t-sec">1. Object plane (R = 25 cm)</text>
+  <text x="630" y="100" class="t-sub">Wingtip 1 upper-right · Beak 2 lower-left</text>
+  <line x1="700" y1="165" x2="850" y2="165" class="axis"/>
+  <line x1="775" y1="115" x2="775" y2="215" class="axis"/>
+  
+      <polygon points="740.5,174.2 754.3,155.8 765.8,171.9 777.3,146.6 802.6,132.8 791.1,181.1 807.2,167.3 777.3,188.0 758.9,176.5" fill="#D65A38" fill-opacity="0.88" stroke="#7A2812" stroke-width="1.2" stroke-linejoin="round"/>
+      <circle cx="802.6" cy="132.8" r="5" fill="#A6421E" stroke="#FFFFFF" stroke-width="1.3"/>
+      <text x="813.6" y="136.8" text-anchor="middle" class="t-warm halo">1</text>
+      <rect x="736.0" y="169.7" width="9" height="9" fill="#1D5A8A" stroke="#FFFFFF" stroke-width="1.3"/>
+      <text x="728.5" y="178.2" text-anchor="middle" class="t-acc halo">2</text>
+    
+
+  <line x1="630" y1="230" x2="920" y2="230" class="hair"/>
+
+  <text x="630" y="254" class="t-sec">2. Real retinal irradiance (180° inverted)</text>
+  <text x="630" y="270" class="t-sub">Fixed view: looking anterior → posterior</text>
+  <line x1="700" y1="335" x2="850" y2="335" class="axis"/>
+  <line x1="775" y1="285" x2="775" y2="385" class="axis"/>
+  
+      <polygon points="809.5,325.8 795.7,344.2 784.2,328.1 772.7,353.4 747.4,367.2 758.9,318.9 742.8,332.7 772.7,312.0 791.1,323.5" fill="#D65A38" fill-opacity="0.88" stroke="#7A2812" stroke-width="1.2" stroke-linejoin="round"/>
+      <circle cx="747.4" cy="367.2" r="5" fill="#A6421E" stroke="#FFFFFF" stroke-width="1.3"/>
+      <text x="736.4" y="371.2" text-anchor="middle" class="t-warm halo">1′</text>
+      <rect x="805.0" y="321.3" width="9" height="9" fill="#1D5A8A" stroke="#FFFFFF" stroke-width="1.3"/>
+      <text x="821.5" y="329.8" text-anchor="middle" class="t-acc halo">2′</text>
+    
+  <text x="630" y="400" class="t-sub">Moving viewpoint behind retina mirrors L↔R again.</text>
+
+  <line x1="630" y1="416" x2="920" y2="416" class="hair"/>
+
+  <text x="630" y="440" class="t-sec">3. Conceptual perception report</text>
+  <text x="630" y="456" class="t-sub">Upright scene · Cortex interprets spatial cues</text>
+  <line x1="700" y1="520" x2="850" y2="520" class="axis"/>
+  <line x1="775" y1="470" x2="775" y2="565" class="axis"/>
+  
+      <polygon points="740.5,529.2 754.3,510.8 765.8,526.9 777.3,501.6 802.6,487.8 791.1,536.1 807.2,522.3 777.3,543.0 758.9,531.5" fill="#D65A38" fill-opacity="0.88" stroke="#7A2812" stroke-width="1.2" stroke-linejoin="round"/>
+      <circle cx="802.6" cy="487.8" r="5" fill="#A6421E" stroke="#FFFFFF" stroke-width="1.3"/>
+      <text x="813.6" y="491.8" text-anchor="middle" class="t-warm halo">1</text>
+      <rect x="736.0" y="524.7" width="9" height="9" fill="#1D5A8A" stroke="#FFFFFF" stroke-width="1.3"/>
+      <text x="728.5" y="533.2" text-anchor="middle" class="t-acc halo">2</text>
+    
+
+  <line x1="40" y1="585" x2="920" y2="585" class="hair"/>
+  <text x="40" y="610" class="t-sub">Exact paraxial check (E = 0, R = 25 cm, b = 19.019 mm): transverse magnification m = −0.06667. No cortical 180° picture-flip screen exists.</text>
+</svg>
+</body>
+</html>

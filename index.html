@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Oculis Atelier · How Light Becomes Sight</title>
+    <meta
+      name="description"
+      content="An interactive Sakura Atelier scientific museum experience exploring human eye anatomy, photorealistic dissection, optical ray construction, virtual image discovery, retinal phototransduction, and perception."
+    />
+    <meta name="color-scheme" content="light" />
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#dissect">Skip to anatomical exploration</a>
+
+    <!-- SAKURA ATELIER CONTEXTUAL EXHIBITION HEADER (Light warm ivory, single clean line) -->
+    <header class="site-header" id="site-header">
+      <div class="header-inner">
+        <a href="#explore" class="brand-mark" id="brand-home"><svg aria-hidden="true" viewBox="0 0 42 36" width="39" height="34" stroke="currentColor" fill="none" stroke-width="1.35"><path d="M1 18Q21 -5 41 18Q21 41 1 18Z"/><circle cx="21" cy="18" r="10.8"/><circle cx="21" cy="18" r="5" fill="currentColor" stroke="none"/><path stroke="#A65470" d="M21 0v4M21 32v4M10 4l2.5 3M32 4l-2.5 3"/></svg>Oculis Atelier</a>
+
+        <nav class="header-nav" id="header-nav" aria-label="Exhibition chapters">
+          <a href="#explore" data-nav-link="explore" class="is-current">Explore</a>
+          <a href="#dissect" data-nav-link="dissect">Dissect</a>
+          <a href="#focus" data-nav-link="focus">Focus</a>
+          <a href="#correct" data-nav-link="correct">Correct</a>
+          <a href="#retina" data-nav-link="retina">Retina</a>
+          <a href="#perception" data-nav-link="perception">Perception</a>
+          <a href="#experiments" data-nav-link="experiments">Experiments</a>
+        </nav>
+
+        <div class="header-tools">
+          <button type="button" class="pill-tool" id="btn-presentation-mode" aria-pressed="false">
+            <svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="16" height="11" rx="1"/><path d="M10 14v3m-4 0h8"/></svg>Presentation
+          </button>
+          <button type="button" class="pill-tool" id="btn-global-reset">
+            <svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9a7 7 0 1 1 1 5M3 4v5h5"/></svg><span>Reset</span>
+          </button>
+          <button
+            type="button"
+            class="pill-tool mobile-menu-toggle"
+            id="btn-mobile-menu"
+            aria-expanded="false"
+            aria-controls="mobile-nav-drawer"
+          >
+            Chapters
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Chapter Sheet (visible when toggled on phones/tablets) -->
+      <nav class="mobile-nav-drawer" id="mobile-nav-drawer" aria-label="Mobile chapters" hidden>
+        <a href="#explore" data-mobile-link>Explore · Opening specimen</a>
+        <a href="#dissect" data-mobile-link>Dissect · Interactive anatomy</a>
+        <a href="#focus" data-mobile-link>Focus · Ray Diagram Studio</a>
+        <a href="#correct" data-mobile-link>Correct · Virtual image &amp; glasses</a>
+        <a href="#retina" data-mobile-link>Retina · Microscopic receptors</a>
+        <a href="#perception" data-mobile-link>Perception · Brain &amp; colour</a>
+        <a href="#experiments" data-mobile-link>Experiments · Challenges &amp; discoveries</a>
+      </nav>
+
+      <div class="scroll-progress-track" aria-hidden="true">
+        <div class="scroll-progress-bar" id="scroll-progress-bar"></div>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <!-- ====================================================================
+           01. EXPLORE — BREATHTAKING OPENING EXPERIENCE (Section 05)
+           ==================================================================== -->
+      <section class="hero-section" id="explore" aria-labelledby="hero-heading">
+        <!-- Restrained Sakura botanical corner detail & gentle morning petals (confined strictly to hero!) -->
+        <img
+          id="hero-sakura-sprig"
+          class="hero-sakura-sprig"
+          alt=""
+          aria-hidden="true"
+          width="520"
+          height="520"
+          fetchpriority="high"
+        />
+        <canvas id="hero-petals-canvas" class="hero-petals-canvas" aria-hidden="true"></canvas>
+
+        <div class="hero-grid">
+          <div class="hero-editorial">
+            <div class="plate-label">01 &nbsp; / &nbsp; 07 <i></i> Anatomy &amp; optics</div>
+            <h1 id="hero-heading" class="hero-title">How light <br>becomes <em>sight.</em></h1>
+            <p class="hero-lead">
+              Trace light through the human eye, from the first bend at the cornea to the image your brain perceives.
+            </p>
+
+            <div class="hero-cta-row">
+              <a href="#dissect" class="btn-ink" id="cta-explore-eye">Explore the eye <span aria-hidden="true">↓</span></a>
+              <a href="#focus" class="btn-outline" id="cta-enter-lab">Enter the optics lab <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+
+          <!-- Dramatically Enlarged Photorealistic Anatomical Eye Specimen -->
+          <div class="hero-specimen-stage" id="hero-specimen-stage">
+            <div class="hero-specimen-wrap" id="hero-specimen-wrap">
+              <img
+                id="hero-globe-img"
+                class="hero-globe-img"
+                alt="Photorealistic lateral-oblique human right eye showing wet transparent cornea, hazel iris, dark pupil, vascular sclera, and posterior optic nerve"
+                width="1440"
+                height="1440"
+                fetchpriority="high"
+              />
+              <!-- Subtle live pupil dilation overlay registered to the iris centre of 05-globe -->
+              <canvas class="hero-live-pupil" id="hero-live-pupil" aria-hidden="true"></canvas>
+              <div class="hero-beam-overlay" id="hero-beam-overlay" aria-hidden="true"></div>
+              <div class="hero-contact-shadow" aria-hidden="true"></div>
+            </div>
+            <!-- Interactive Virtual Illumination & Pupil Reflex Control (Section 05) -->
+            <div class="hero-illum-instrument" aria-label="Simulated pupil illumination response">
+              <div class="illum-head">
+                <span>Virtual illumination</span>
+                <strong class="num" id="lbl-hero-pupil">Pupil 4.1 mm · 13.4 mm²</strong>
+              </div>
+              <div class="illum-track">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 15A9 9 0 0 1 9 4a8.6 8.6 0 1 0 11 11Z"/></svg>
+                <input
+                  type="range"
+                  id="rng-hero-illum"
+                  min="0"
+                  max="1"
+                  step="0.01"
+                  value="0.58"
+                  aria-label="Adjust virtual morning illumination to observe simulated pupil constriction"
+                />
+                <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2.3 2.3m11.4 11.4L20 20M4 20l2.3-2.3M17.7 6.3 20 4"/></svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           02. DISSECT — SIGNATURE SCROLL & DIRECT-MANIPULATION ANATOMY (Sections 06, 07, 19, 20)
+           ==================================================================== -->
+      <section class="dissect-track" id="dissect" aria-labelledby="dissect-heading">
+        <div class="dissect-sticky">
+          <div class="dissect-header-row">
+            <div class="dissect-title-block">
+              <h2 id="dissect-heading">Inside the eye</h2>
+              <p class="section-sub">
+                Drag<span class="scroll-hint"> or scroll</span> to separate the layers. Select a structure to inspect it.
+              </p>
+            </div>
+
+            <div class="dissect-mode-bar">
+              <details class="stops">
+                <summary>Jump to</summary>
+                <div class="dissect-checkpoints" role="group" aria-label="Dissection progression stages">
+                  <button type="button" class="checkpoint-pill is-active" data-dissect-step="0">Intact eye</button>
+                  <button type="button" class="checkpoint-pill" data-dissect-step="0.22">Anterior optics</button>
+                  <button type="button" class="checkpoint-pill" data-dissect-step="0.52">Internal coats</button>
+                  <button type="button" class="checkpoint-pill" data-dissect-step="1">Exploded anatomy</button>
+                  <button type="button" class="checkpoint-pill" data-dissect-jump="fundus">Retinal surface</button>
+                  <button type="button" class="checkpoint-pill" data-dissect-jump="tissue">Microscopic retina</button>
+                </div>
+              </details>
+              <div class="pill-group" role="tablist" aria-label="Anatomical viewing mode">
+                <button type="button" role="tab" class="pill-btn is-active" data-dissect-view="layered" aria-selected="true">
+                  Layers
+                </button>
+                <button type="button" role="tab" class="pill-btn" data-dissect-view="section" aria-selected="false">
+                  Section
+                </button>
+                <button type="button" role="tab" class="pill-btn" data-dissect-view="stage3d" aria-selected="false">
+                  3D model
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Museum specimen and inspection sheet -->
+          <div class="dissect-main-frame">
+            <div class="dissect-stage-host" id="dissect-stage-host"></div>
+
+            <!-- Optional Three.js 3D Optical Rig (warm ivory studio lighting, shown when selected) -->
+            <div class="dissect-3d-host" id="stage3d-canvas-host" hidden aria-label="Optional interactive 3D optical rig"></div>
+
+            <!-- Focused Component Inspection Drawer (Section 07 & 20) -->
+            <aside class="dissect-inspector-host" id="dissect-inspector-host" aria-live="polite" hidden></aside>
+          </div>
+
+          <!-- Precision Instrument Disassembly Bar (All shared with one progress state!) -->
+          <div class="dissect-controls-dock" id="dissect-controls-dock">
+            <div class="dissect-transport">
+              <button type="button" class="pill-btn" id="btn-dissect-assemble">Assemble</button>
+              <button type="button" class="pill-btn" id="btn-dissect-play">Play</button>
+              <button type="button" class="pill-btn" id="btn-dissect-reverse">Reverse</button>
+              <button type="button" class="pill-btn" id="btn-dissect-explode">Explode</button>
+            </div>
+
+            <label class="dissect-slider-wrap">
+              <span>Separation <strong class="num" id="lbl-dissect-pct">0%</strong></span>
+              <input
+                type="range"
+                id="rng-dissect-sep"
+                min="0"
+                max="1"
+                step="0.005"
+                value="0"
+                aria-label="Optical axis anatomical separation"
+              />
+            </label>
+
+            <label class="toggle-chip">
+              <input type="checkbox" id="chk-schematic-lens" />
+              <span>Separate lens (schematic)</span>
+            </label>
+          </div>
+
+          <!-- Direct Structure Strip for quick keyboard & mobile selection -->
+          <div class="structure-quick-strip" id="structure-quick-strip" aria-label="Select individual anatomical structure"></div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           03. FOCUS — INTERACTIVE RAY DIAGRAM STUDIO (Sections 08, 21, 22)
+           ==================================================================== -->
+      <section class="exhibit-section" id="focus" aria-labelledby="focus-heading">
+        <div class="section-shell">
+          <div class="section-top-bar">
+            <div class="section-header-copy">
+              <h2 id="focus-heading">Ray diagram studio</h2>
+              <p class="section-sub">
+                Drag the brass handles to move the object or adjust the lens. Replay the rays to follow their path.
+              </p>
+            </div>
+
+            <!-- Progressive Educational Depth Modes (Section 08) -->
+            <div class="pill-group" role="group" aria-label="Learning depth mode" id="depth-tier-group">
+              <button type="button" class="pill-btn is-active" data-student-depth="student">Student</button>
+              <button type="button" class="pill-btn" data-student-depth="physics">Physics</button>
+              <button type="button" class="pill-btn" data-student-depth="derivation">Derivation</button>
+              <button type="button" class="pill-btn" data-student-depth="presentation">Classroom</button>
+            </div>
+          </div>
+
+          <!-- Classroom Presentation Readout Banner (shown in Classroom / Presentation mode) -->
+          <div class="classroom-banner" id="classroom-banner" hidden>
+            <div class="classroom-readout num" id="classroom-readout"></div>
+            <div class="classroom-actions">
+              <button type="button" class="btn-outline" id="btn-studio-undo" disabled>Undo</button>
+              <button type="button" class="btn-outline" id="btn-studio-reset">Reset bench</button>
+            </div>
+          </div>
+
+          <!-- Studio Instrument Bench Mode Bar -->
+          <div class="studio-toolbar">
+            <div class="pill-group" role="tablist" aria-label="Optical bench configuration">
+              <button type="button" role="tab" class="pill-btn is-active" data-studio-mode="eye_coupled">
+                Eye &amp; lens
+              </button>
+              <button type="button" role="tab" class="pill-btn" data-studio-mode="thin_lens">
+                Thin lens
+              </button>
+              <button type="button" role="tab" class="pill-btn" data-studio-mode="screen_bench">
+                Screen
+              </button>
+            </div>
+
+            <div class="pill-group" role="group" aria-label="Eye condition preset">
+              <button type="button" class="pill-btn" data-quick-eye="emmetrope">Normal</button>
+              <button type="button" class="pill-btn is-active" data-quick-eye="myope2D">Myopia</button>
+              <button type="button" class="pill-btn" data-quick-eye="discovery5Hyperope">Hypermetropia</button>
+              <button type="button" class="pill-btn" data-quick-eye="nearPoint50cm">Presbyopia</button>
+            </div>
+          </div>
+
+          <!-- Open optical bench -->
+          <div class="studio-stage-card">
+            <div class="studio-canvas-wrap">
+              <canvas
+                id="optical-bench-canvas"
+                class="studio-canvas"
+                aria-label="Interactive optical ray studio. Drag the object, lens rim, focal points, or receiving screen directly."
+              ></canvas>
+
+              <!-- Non-obscuring Ray Hover / Tap Inspector Toast (Section 22) -->
+              <div class="ray-inspector-card" id="ray-hover-inspector" hidden aria-live="polite"></div>
+            </div>
+
+            <!-- Grammar Legend + "Watch Physics Happen" Step-by-Step Ray Construction Bar (Section 22) -->
+            <div class="ray-grammar-bar">
+              <div class="grammar-key" aria-label="Optical ray visual grammar">
+                <span><i class="g-line g-amber"></i> Incident rays</span>
+                <span><i class="g-line g-teal"></i> Refracted rays</span>
+                <span><i class="g-line g-rose-dash"></i> Virtual extensions</span>
+                <span><i class="g-line g-ghost"></i> Unaided comparison</span>
+              </div>
+
+              <details class="ray-options">
+                <summary>Ray layers</summary>
+                <div class="ray-toggles-strip">
+                  <label class="toggle-chip"><input type="checkbox" id="chk-ray1" checked /><span>Upper ray</span></label>
+                  <label class="toggle-chip"><input type="checkbox" id="chk-ray2" checked /><span>Chief ray</span></label>
+                  <label class="toggle-chip"><input type="checkbox" id="chk-ray3" checked /><span>Lower ray</span></label>
+                  <label class="toggle-chip"><input type="checkbox" id="chk-focal-pts" checked /><span>Focal points</span></label>
+                  <label class="toggle-chip"><input type="checkbox" id="chk-virt-ext" checked /><span>Virtual extensions</span></label>
+                  <label class="toggle-chip highlight-chip"><input type="checkbox" id="chk-what-eye-thinks" checked /><span>Show what the eye thinks it is looking at</span></label>
+                  <label class="toggle-chip"><input type="checkbox" id="chk-uncorr-ghost" checked /><span>Unaided ghost</span></label>
+                  <label class="toggle-chip"><input type="checkbox" id="chk-anat-underlay" checked /><span>Anatomical underlay</span></label>
+                  <label class="toggle-chip"><input type="checkbox" id="chk-measurements" checked /><span>Ruler</span></label>
+                </div>
+              </details>
+              <div class="construction-player" aria-label="Animated ray construction controls">
+                <button type="button" class="pill-btn" id="btn-ray-prev" aria-label="Previous ray step">Prev</button>
+                <button type="button" class="pill-btn" id="btn-ray-play">Watch construction</button>
+                <button type="button" class="pill-btn" id="btn-ray-next" aria-label="Next ray step">Next</button>
+                <button type="button" class="pill-btn" id="btn-ray-instant">Show all</button>
+                <label class="toggle-chip">
+                  <input type="checkbox" id="chk-ray-slow" />
+                  <span>Slow motion</span>
+                </label>
+                <span class="step-badge num" id="lbl-ray-step">Step 10 / 10</span>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Direct Tactile Instrument Controls Directly Beneath the Stage -->
+          <div class="instrument-deck">
+            <div class="deck-card">
+              <h3>Object and accommodation</h3>
+              <label class="ctrl-field">
+                <span>Object distance R <strong class="num" id="lbl-target-dist">∞</strong></span>
+                <input type="range" id="rng-target-dist" min="0.15" max="3.00" step="0.01" value="3.00" />
+              </label>
+              <div class="pill-group">
+                <button type="button" class="pill-btn is-active" id="btn-target-inf">Infinity (∞)</button>
+                <button type="button" class="pill-btn" id="btn-target-100">100 cm</button>
+                <button type="button" class="pill-btn" id="btn-target-50">50 cm</button>
+                <button type="button" class="pill-btn" id="btn-target-25">25 cm reading</button>
+              </div>
+              <div class="pill-group">
+                <button type="button" class="pill-btn is-active" data-accomm-mode="auto">Auto accommodation</button>
+                <button type="button" class="pill-btn" data-accomm-mode="manual">Freeze lens power</button>
+              </div>
+              <label class="ctrl-field" id="wrap-manual-accomm" hidden>
+                <span>Manual accommodation A <strong class="num" id="lbl-manual-a">0.00 D</strong></span>
+                <input type="range" id="rng-manual-a" min="0" max="8" step="0.1" value="0" />
+              </label>
+            </div>
+
+            <div class="deck-card">
+              <div class="deck-card-head">
+                <h3>Corrective spectacle lens</h3>
+                <label class="toggle-chip">
+                  <input type="checkbox" id="chk-lens-inserted" checked />
+                  <span>Lens in path</span>
+                </label>
+              </div>
+              <label class="ctrl-field">
+                <span>Signed lens power P <strong class="num" id="lbl-trial-power">-2.00 D</strong></span>
+                <input type="range" id="rng-trial-power" min="-10" max="10" step="0.25" value="-2" />
+              </label>
+              <div class="pill-group">
+                <button type="button" class="pill-btn" data-power-snap="-2">-2.00 D</button>
+                <button type="button" class="pill-btn" id="btn-zero-power" data-power-snap="0">0.00 D</button>
+                <button type="button" class="pill-btn" data-power-snap="2">+2.00 D</button>
+                <button type="button" class="pill-btn" id="btn-vertex-toggle">Vertex e = 0 mm</button>
+              </div>
+              <label class="ctrl-field">
+                <span>Pupil aperture <strong class="num" id="lbl-pupil-mm">4.0 mm</strong></span>
+                <input type="range" id="rng-pupil" min="2.0" max="7.0" step="0.1" value="4.0" />
+              </label>
+            </div>
+
+            <!-- Live Optical Telemetry Summary -->
+            <div class="deck-card telemetry-card" id="bench-telemetry" aria-live="polite"></div>
+          </div>
+
+          <!-- Progressive Disclosure Drawer: Expanded Physics Inputs & Advanced Derivation / Class XII Refraction -->
+          <div class="progressive-physics-drawer" id="progressive-physics-drawer" hidden>
+            <div class="warning-banner" id="bench-warning" role="alert" hidden></div>
+
+            <div class="physics-advanced-grid">
+              <div class="deck-card">
+                <div class="deck-card-head">
+                  <h3>Custom far &amp; near point solver</h3>
+                  <div class="pill-group">
+                    <button type="button" class="pill-btn is-active" data-unit="cm">cm</button>
+                    <button type="button" class="pill-btn" data-unit="m">m</button>
+                  </div>
+                </div>
+
+                <label class="ctrl-field">
+                  <span class="plain-label">Myopic far point F (<em class="unit-label">cm</em>)</span>
+                  <div class="input-inline">
+                    <input type="number" id="inp-far-point" min="8" max="1000" step="1" value="50" />
+                    <button type="button" class="btn-outline" id="btn-solve-distance">Match distant focus</button>
+                  </div>
+                </label>
+
+                <div class="pill-group">
+                  <button type="button" class="pill-btn is-active" data-near-basis="uncorrected">Unaided near point</button>
+                  <button type="button" class="pill-btn" data-near-basis="distance_corrected">Through distance glasses</button>
+                </div>
+
+                <label class="ctrl-field" id="wrap-dist-power-add" hidden>
+                  <span class="plain-label">Distance prescription P_dist (D)</span>
+                  <input type="number" id="inp-dist-power-add" min="-15" max="15" step="0.25" value="-2.00" />
+                </label>
+
+                <div class="control-grid-2">
+                  <label class="ctrl-field">
+                    <span class="plain-label">Accessible near point N (<em class="unit-label">cm</em>)</span>
+                    <input type="number" id="inp-near-point" min="12" max="400" step="1" value="50" />
+                  </label>
+                  <label class="ctrl-field">
+                    <span class="plain-label">Reading target R (<em class="unit-label">cm</em>)</span>
+                    <input type="number" id="inp-reading-dist" min="15" max="100" step="1" value="25" />
+                  </label>
+                </div>
+                <button type="button" class="btn-outline" id="btn-solve-reading">Match near reading focus</button>
+
+                <label class="ctrl-field">
+                  <span class="plain-label">Detailed eye profile</span>
+                  <select id="sel-eye-preset">
+                    <option value="myope2D">Myopia (E = -2.00 D · far point 50 cm)</option>
+                    <option value="myope5D">High myopia (E = -5.00 D · far point 20 cm)</option>
+                    <option value="emmetrope">Normal emmetropia (E = 0.00 D · sharp at ∞)</option>
+                    <option value="discovery5Hyperope">Young hypermetropia (E = +2.00 D · A_max = 4.00 D)</option>
+                    <option value="nearPoint50cm">Presbyopia (E = 0.00 D · near point 50 cm)</option>
+                    <option value="discovery5Presbyope">Matched presbyopia (E = 0.00 D · A_max = 1.31 D)</option>
+                    <option value="myopicPresbyope">Myopic presbyopia (E = -2.00 D · A_max = 2.00 D)</option>
+                    <option value="isolated">Isolated spectacle lens only</option>
+                  </select>
+                </label>
+              </div>
+
+              <!-- Live Class XI Graph & Class XII Signed Cartesian Derivation -->
+              <div class="deck-card derivation-card" id="depth-slot"></div>
+            </div>
+
+            <!-- Collapsible Class XII Surface Refraction & Wave Diffraction Bench -->
+            <details class="refraction-accordion" id="refraction-accordion">
+              <summary>Class XII refraction bench: Snell's law, underwater cornea, lensmaker &amp; Airy diffraction</summary>
+              <div class="accordion-body">
+                <div id="refraction-bench-host"></div>
+                <div id="extensions-bench-host"></div>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           04. CORRECT — CINEMATIC EYESIGHT CORRECTION & SYNCHRONISED 4-VIEW (Sections 09, 23, 24)
+           ==================================================================== -->
+      <section class="exhibit-section section-tinted" id="correct" aria-labelledby="correct-heading">
+        <div class="section-shell">
+          <div class="section-top-bar">
+            <div class="section-header-copy">
+              <h2 id="correct-heading">Why glasses work</h2>
+              <p class="section-sub">
+                Drag the divider to compare vision with and without a corrective lens.
+              </p>
+            </div>
+
+            <div class="pill-group" role="group" aria-label="Multi-view layout focus">
+              <button type="button" class="pill-btn is-active" data-multiview="scene_lead">Scene focus</button>
+              <button type="button" class="pill-btn" data-multiview="classroom_quad">Four views</button>
+            </div>
+          </div>
+
+          <!-- Synchronised 4-Representation Optical Experience (Section 24) -->
+          <div class="multiview-grid" id="multiview-grid">
+            <!-- View 4 (Primary in Scene Focus): Perceived Courtyard & Origami Crane Scene -->
+            <div class="mv-card mv-primary-scene">
+              <div class="mv-head">
+                <span class="mv-title">Select the crane or clock tower to shift focus</span>
+                <span class="mv-meta num" id="lbl-scene-focus-summary"></span>
+              </div>
+              <canvas
+                id="bench-scene-canvas"
+                class="coherent-scene-canvas"
+                aria-label="Coherent Japanese courtyard and near origami crane view responding live to optical state"
+              ></canvas>
+            </div>
+
+            <!-- View 2 (Shown in Synchronised 4-View): Live Mathematical Ray & Virtual Image Construction -->
+            <div class="mv-card mv-quad-ray" id="mv-quad-ray-card" hidden>
+              <div class="mv-head">
+                <span class="mv-title">Mathematical ray &amp; virtual image diagram (live draggable)</span>
+              </div>
+              <canvas
+                id="correct-ray-canvas"
+                class="quad-ray-canvas"
+                aria-label="Synchronised mathematical ray construction and virtual image location"
+              ></canvas>
+            </div>
+
+            <!-- View 3: Inverted Retinal Image Projection (180-deg rotated with markers 1 & 2) -->
+            <div class="mv-card">
+              <div class="mv-head">
+                <span class="mv-title">Image on the retina (180° inverted · markers 1 &amp; 2)</span>
+              </div>
+              <canvas
+                id="bench-retina-canvas"
+                class="retinal-proj-canvas"
+                aria-label="180-degree inverted optical image formed on the posterior retina"
+              ></canvas>
+            </div>
+
+            <!-- View 1 & Causal Chain Card (Real Object -> Virtual Image -> Retina -> Perception) -->
+            <div class="mv-card mv-causal-chain" id="virtual-image-story" aria-live="polite"></div>
+          </div>
+
+          <!-- Guided Defect & Side-by-Side Comparison Scenarios (Section 23) -->
+          <div class="scenario-bar">
+            <div class="pill-group" role="tablist" aria-label="Vision defect scenarios">
+              <button type="button" role="tab" class="pill-btn is-active" data-scenario="myopia">
+                Myopia
+              </button>
+              <button type="button" role="tab" class="pill-btn" data-scenario="hypermetropia">
+                Hypermetropia
+              </button>
+              <button type="button" role="tab" class="pill-btn" data-scenario="presbyopia">
+                Presbyopia
+              </button>
+              <button type="button" role="tab" class="pill-btn" data-scenario="compare_near">
+                Compare near vision
+              </button>
+            </div>
+
+            <div class="scenario-toggles">
+              <label class="toggle-chip highlight-chip">
+                <input type="checkbox" id="chk-correct-lens" checked />
+                <span>Corrective lens</span>
+              </label>
+              <label class="toggle-chip">
+                <input type="checkbox" id="chk-split-before-after" checked />
+                <span>Before / after</span>
+              </label>
+              <label class="toggle-chip">
+                <input type="checkbox" id="chk-cataract-scatter" />
+                <span>Cataract veil</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Direct Prescription & Object Inputs (Section 09: Far point, Near point, Object distance, Spectacle power, Units) -->
+          <div class="correct-prescription-bar" aria-label="Eyesight correction numerical inputs">
+            <label class="rx-field">
+              <span>Far point F (<em class="unit-label">cm</em>)</span>
+              <input type="number" id="inp-correct-far" min="8" max="1000" step="1" value="50" />
+            </label>
+            <label class="rx-field">
+              <span>Near point N (<em class="unit-label">cm</em>)</span>
+              <input type="number" id="inp-correct-near" min="12" max="400" step="1" value="50" />
+            </label>
+            <label class="rx-field">
+              <span>Object distance R (<em class="unit-label">cm</em>)</span>
+              <div class="rx-inline">
+                <input type="number" id="inp-correct-obj" min="15" max="500" step="1" value="25" />
+                <button type="button" class="pill-btn is-active" id="btn-correct-inf" title="Set object at optical infinity">∞</button>
+              </div>
+            </label>
+            <label class="rx-field">
+              <span>Spectacle power P (D) <strong class="num" id="lbl-correct-power">-2.00 D</strong></span>
+              <input type="range" id="rng-correct-power" min="-10" max="10" step="0.25" value="-2" />
+            </label>
+            <div class="rx-field rx-units">
+              <span>Units</span>
+              <div class="pill-group">
+                <button type="button" class="pill-btn is-active" data-unit="cm">cm</button>
+                <button type="button" class="pill-btn" data-unit="m">m</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Side-by-Side Hypermetropia vs Presbyopia Physiological Comparison (Section 23) -->
+          <div class="near-mechanism-compare" id="near-mechanism-compare" hidden>
+            <div class="mech-col">
+              <h3>Hypermetropia (axial / refractive)</h3>
+              <p>
+                The eyeball is slightly too short relative to its relaxed optical power (`E > 0`). Even for a distant clock tower at infinity, relaxed rays head toward a point <strong>behind the retina</strong>, forcing young eyes to spend accommodation constantly and run out of reserve early at 25 cm.
+              </p>
+            </div>
+            <div class="mech-col">
+              <h3>Presbyopia (age-related lens stiffening)</h3>
+              <p>
+                Axial length and distant focus can be completely normal (`E = 0`, razor-sharp at infinity with zero effort), yet gradual stiffening of the crystalline lens shrinks maximum added power (`A_max`), pushing the unaided near point past 50 cm. Both use a <strong>+ converging reading lens</strong> to place a virtual image at the accessible near point `N`.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           05. RETINA — JOURNEY INTO THE MICROSCOPIC WORLD (Section 10)
+           ==================================================================== -->
+      <section class="exhibit-section" id="retina" aria-labelledby="retina-heading">
+        <div class="section-shell">
+          <div class="section-top-bar">
+            <div class="section-header-copy">
+              <h2 id="retina-heading">Into the microscopic retina</h2>
+              <p class="section-sub">
+                Step progressively from the posterior retinal cup into the ophthalmoscopic fundus, the 4K cellular cross-section, and living photoreceptor spectral responses.
+              </p>
+            </div>
+
+            <!-- 4-Scale Retinal Zoom Stepper (Section 10) -->
+            <div class="pill-group" role="tablist" aria-label="Retinal magnification scale">
+              <button type="button" role="tab" class="pill-btn" data-retina-zoom="globe_wall">Posterior cup</button>
+              <button type="button" role="tab" class="pill-btn is-active" data-retina-zoom="fundus">Fundus landmarks</button>
+              <button type="button" role="tab" class="pill-btn" data-retina-zoom="tissue">Retinal tissue</button>
+              <button type="button" role="tab" class="pill-btn" data-retina-zoom="receptors">Photoreceptor lab</button>
+            </div>
+          </div>
+
+          <!-- Immersive Photographic & Functional Retinal Stage -->
+          <div class="retina-journey-grid">
+            <div class="retina-visual-stage">
+              <!-- Scale 1: Translucent Retinal Cup Cutout -->
+              <div class="retina-zoom-pane" id="rz-globe-wall" hidden>
+                <img id="rz-cup-img" class="rz-plate-img" alt="Three-quarter translucent inner neural retinal cup" />
+                <p class="rz-caption">
+                  Anatomical illustration · The paper-thin neural retina lines the posterior two-thirds of the eye from the anterior ora serrata to the nasal optic disc.
+                </p>
+              </div>
+
+              <!-- Scale 2: Posterior Fundus Disc (15) with Interactive Landmark Pins -->
+              <div class="retina-zoom-pane" id="rz-fundus">
+                <div class="fundus-disc-stage">
+                  <img id="fundus-plate-img" class="fundus-disc-img" alt="Circular right-eye posterior fundus showing nasal optic disc and temporal macula" />
+                  <div class="fundus-pins" id="fundus-pins"></div>
+                </div>
+                <p class="rz-caption" id="fundus-landmark-desc">
+                  Anatomical illustration · Right-eye posterior fundus: select the nasal optic disc (blind spot), temporal macula and fovea, or vascular arcades.
+                </p>
+              </div>
+
+              <!-- Scale 3: 4K Microscopic Retinal Tissue Ribbon (16) with Light vs Signal Direction -->
+              <div class="retina-zoom-pane" id="rz-tissue" hidden>
+                <div class="tissue-direction-row">
+                  <span class="dir-pill dir-light">Incident light travels downward through transparent inner neurons ↓</span>
+                  <span class="dir-pill dir-signal">Neural signals process upward toward ganglion axons ↑</span>
+                </div>
+                <img id="retinal-detail-img" class="tissue-ribbon-img" alt="Microscopic histological cross-section of human retinal layers from ganglion cells at top to rods, cones, and pigment epithelium at bottom" />
+                <p class="rz-caption">
+                  Anatomical illustration · Light traverses ganglion and bipolar cell layers first before reaching rod and cone outer segments nestled against the dark retinal pigment epithelium at the base.
+                </p>
+              </div>
+
+              <!-- Scale 4: Functional Photoreceptor Mosaic & Response Simulation (Non-lightbulb scientific schematic!) -->
+              <div class="retina-zoom-pane" id="rz-receptors" hidden>
+                <div class="receptor-sim-header">
+                  <div class="pill-group" role="group" aria-label="Retinal sampling region">
+                    <button type="button" class="pill-btn is-active" data-retina-region="peripheral">Peripheral (rods + cones)</button>
+                    <button type="button" class="pill-btn" data-retina-region="foveola">Central foveola (0 rods)</button>
+                    <button type="button" class="pill-btn" data-retina-region="disc">Optic disc (0 receptors)</button>
+                  </div>
+                  <label class="toggle-chip">
+                    <input type="checkbox" id="chk-relative-response" />
+                    <span>Explanatory false-colour activity</span>
+                  </label>
+                </div>
+                <canvas
+                  id="receptor-mosaic-canvas"
+                  class="receptor-mosaic-canvas"
+                  aria-label="Functional photoreceptor cross-section and mosaic responding to wavelength and adaptation"
+                ></canvas>
+                <p class="rz-caption" id="retina-region-note">
+                  Functional simulation · Photoreceptors hyperpolarize when absorbing photons and never emit visible light.
+                </p>
+              </div>
+            </div>
+
+            <!-- Tactile Wavelength, Brightness, CIE 2006 Curves & Biphasic Adaptation -->
+            <div class="retina-science-col">
+              <div class="deck-card">
+                <h3>Monochromatic wavelength &amp; intensity</h3>
+                <label class="ctrl-field">
+                  <span>Wavelength λ <strong class="num" id="lbl-wavelength">520 nm</strong></span>
+                  <input type="range" id="rng-wavelength" min="400" max="700" step="1" value="520" />
+                </label>
+                <label class="ctrl-field">
+                  <span>Relative radiant energy I <strong class="num" id="lbl-energy">1.00</strong></span>
+                  <input type="range" id="rng-energy" min="0" max="5" step="0.05" value="1.0" />
+                </label>
+                <div class="receptor-bars" id="receptor-bars" aria-live="polite"></div>
+              </div>
+
+              <div class="deck-card">
+                <div class="chart-head">
+                  <h3>CIE 2006 2° cone fundamentals &amp; rod V′(λ)</h3>
+                  <span class="micro-disclosure">S-cone omitted &gt; 615 nm in official CIE table</span>
+                </div>
+                <div id="spectral-svg-host"></div>
+              </div>
+
+              <div class="deck-card">
+                <div class="chart-head">
+                  <h3>Dark and light adaptation</h3>
+                  <span class="micro-disclosure">Accelerated timeline · full rod recovery takes 30 to 40 min</span>
+                </div>
+                <div class="adapt-toolbar">
+                  <div class="pill-group">
+                    <button type="button" class="pill-btn is-active" data-adapt-dir="bright_to_dark">Bright to dark</button>
+                    <button type="button" class="pill-btn" data-adapt-dir="dark_to_bright">Dark to bright</button>
+                  </div>
+                  <button type="button" class="pill-btn" id="btn-adapt-play">Play</button>
+                  <label class="adapt-scrub">
+                    <span class="num" id="lbl-adapt-min">0.0 min</span>
+                    <input type="range" id="rng-adapt-min" min="0" max="40" step="0.5" value="0" aria-label="Adaptation minutes" />
+                  </label>
+                </div>
+                <div id="adaptation-svg-host"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           06. PERCEPTION — VISUAL PATHWAYS, CORTEX & COLOUR VISION (Section 11)
+           ==================================================================== -->
+      <section class="exhibit-section section-tinted" id="perception" aria-labelledby="perception-heading">
+        <div class="section-shell">
+          <div class="section-header-copy">
+            <h2 id="perception-heading">From retina to visual perception</h2>
+            <p class="section-sub">
+              Trace how nasal retinal fibres cross at the optic chiasm so each hemisphere receives the opposite visual field, and compare trichromatic daylight vision against Machado 2009 colour-vision profiles.
+            </p>
+          </div>
+
+          <div class="pathway-grid">
+            <div class="deck-card pathway-card">
+              <div class="pathway-toolbar">
+                <div class="pill-group" role="group" aria-label="Visual hemifield selection">
+                  <button type="button" class="pill-btn is-active" data-hemifield="both">Both hemifields</button>
+                  <button type="button" class="pill-btn" data-hemifield="left">Left visual field</button>
+                  <button type="button" class="pill-btn" data-hemifield="right">Right visual field</button>
+                </div>
+                <div class="pill-group">
+                  <button type="button" class="pill-btn" id="btn-trace-play">Play 20 s trace</button>
+                  <button type="button" class="pill-btn" id="btn-trace-reset">Reset</button>
+                </div>
+              </div>
+
+              <div id="pathway-svg-host"></div>
+
+              <label class="ctrl-field">
+                <span>Explanatory neural trace <strong class="num" id="lbl-trace-sec">0.0 s / 20.0 s</strong></span>
+                <input type="range" id="rng-trace" min="0" max="1" step="0.005" value="0" />
+              </label>
+              <p class="trace-stage-note" id="trace-stage-note" aria-live="polite"></p>
+            </div>
+
+            <aside class="deck-card cvd-card" aria-label="Colour vision deficiency and twilight simulation">
+              <h3>Colour and twilight perception</h3>
+              <p class="muted-copy">
+                Applies physiologically grounded linear-sRGB transforms (Machado, Oliveira, and Fernandes 2009) to the courtyard and crane scene.
+              </p>
+
+              <div class="pill-group" role="group" aria-label="Colour vision profile">
+                <button type="button" class="pill-btn is-active" data-cvd-type="normal">Trichromatic</button>
+                <button type="button" class="pill-btn" data-cvd-type="protanopia">Protan</button>
+                <button type="button" class="pill-btn" data-cvd-type="deuteranopia">Deutan</button>
+                <button type="button" class="pill-btn" data-cvd-type="tritanopia">Tritan</button>
+              </div>
+
+              <label class="ctrl-field">
+                <span>Simulation severity <strong class="num" id="lbl-cvd-sev">100%</strong></span>
+                <input type="range" id="rng-cvd-sev" min="0" max="1" step="0.1" value="1" />
+              </label>
+
+              <div class="pill-group" role="group" aria-label="Illumination regime">
+                <button type="button" class="pill-btn is-active" data-regime="photopic">Daylight</button>
+                <button type="button" class="pill-btn" data-regime="mesopic">Twilight</button>
+                <button type="button" class="pill-btn" data-regime="scotopic">Starlight</button>
+              </div>
+
+              <canvas id="cvd-scene-canvas" class="cvd-canvas" aria-label="Courtyard and origami crane under selected colour and light regime"></canvas>
+              <p class="micro-disclosure" id="cvd-disclosure"></p>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           07. EXPERIMENTS — SIX CHALLENGES & FIVE DIRECT DISCOVERIES
+           ==================================================================== -->
+      <section class="exhibit-section" id="experiments" aria-labelledby="experiments-heading">
+        <div class="section-shell">
+          <div class="section-header-copy">
+            <h2 id="experiments-heading">Test your understanding</h2>
+            <p class="section-sub">
+              Predict optical outcomes across six guided challenges, then perform five hands-on visual discoveries including your own physiological blind spot, pinhole sharpening, and the Purkinje twilight shift.
+            </p>
+          </div>
+          <div id="discoveries-host"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- SAKURA ATELIER MUSEUM FOOTER -->
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div>
+          <strong class="footer-brand">Oculis Atelier · How light becomes sight</strong>
+          <p class="micro-disclosure">
+            Interactive optics and visual physiology exhibition for Grade 10 to 12 learners and classroom boards. Educational model only, not a clinical test or prescription service.
+          </p>
+        </div>
+        <div class="footer-actions">
+          <button type="button" class="btn-outline" id="btn-open-credits">Scientific references &amp; licences</button>
+          <a href="./LICENSES.txt" class="btn-outline" target="_blank" rel="noopener">LICENSES.txt</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- CREDITS & SCIENTIFIC PROVENANCE DIALOG -->
+    <dialog class="atelier-dialog" id="dialog-credits" aria-labelledby="dlg-credits-title">
+      <div class="dialog-head">
+        <h2 id="dlg-credits-title">Scientific references, datasets and licences</h2>
+        <button type="button" class="btn-outline" data-close-dialog="dialog-credits">Close</button>
+      </div>
+      <div class="dialog-body">
+        <ul class="credits-list">
+          <li>
+            <strong>CIE 2006 2° LMS cone fundamentals (energy), 5 nm:</strong>
+            International Commission on Illumination, DOI <code>10.25039/CIE.DS.2020.0029</code>, CC BY-SA 4.0.
+            S-cone values above 615 nm are omitted in the official table and reported honestly as unavailable.
+          </li>
+          <li>
+            <strong>CIE Photopic V(λ) and Scotopic V′(λ) efficiency functions:</strong>
+            DOIs <code>10.25039/CIE.DS.d93877b4</code> and <code>10.25039/CIE.DS.036518b4</code>, CC BY-SA 4.0.
+          </li>
+          <li>
+            <strong>Colour Vision Deficiency linear-sRGB simulation:</strong>
+            G. M. Machado, M. M. Oliveira, and L. A. F. Fernandes (2009), IEEE TVCG 15(6):1291-1298.
+          </li>
+          <li>
+            <strong>Optical &amp; schematic eye modelling:</strong>
+            Two-plane reduced schematic eye (+43.0 D fixed cornea, +19.0 D relaxed crystalline lens, h = 5.0 mm, n = 1.336) following Cartesian vergence conventions. All optical dimensions come strictly from mathematical formulas, never inferred from raster illustrations.
+          </li>
+          <li>
+            <strong>Self-hosted typography &amp; runtime:</strong>
+            Fraunces Variable and Manrope Variable (SIL Open Font License 1.1); Three.js and Vite (MIT License).
+          </li>
+        </ul>
+      </div>
+    </dialog>
+
+  </body>
+</html>
