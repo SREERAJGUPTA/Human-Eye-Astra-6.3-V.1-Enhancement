@@ -1,0 +1,45 @@
+OCULIS ATELIER V3 — DATA, FONT, AND SOFTWARE ATTRIBUTIONS
+=========================================================
+
+Educational scope notice
+------------------------
+Oculis Atelier is an educational physics and visual physiology workbench.
+It is not a medical device, does not measure visual acuity or eye health,
+and does not provide optometric or clinical prescriptions.
+
+Scientific datasets
+-------------------
+1. CIE 2006 2-deg LMS cone fundamentals (energy), 5 nm (390-830 nm):
+   Source: International Commission on Illumination (CIE)
+   DOI: 10.25039/CIE.DS.2020.0029
+   Licence: Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)
+   Note: S-cone values above 615 nm are omitted (NaN) in the official CIE table
+   and are explicitly reported as unavailable in this workbench.
+
+2. CIE Spectral Luminous Efficiency for Photopic Vision V(lambda), 1 nm (360-830 nm):
+   Source: International Commission on Illumination (CIE)
+   DOI: 10.25039/CIE.DS.d93877b4
+   Licence: Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)
+
+3. CIE Spectral Luminous Efficiency for Scotopic Vision V'(lambda), 1 nm (380-780 nm):
+   Source: International Commission on Illumination (CIE)
+   DOI: 10.25039/CIE.DS.036518b4
+   Licence: Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)
+
+4. Color Vision Deficiency (CVD) linear-sRGB simulation matrices:
+   Source: G. M. Machado, M. M. Oliveira, and L. A. F. Fernandes,
+   "A Physiologically-based Model for Simulation of Color Vision Deficiency,"
+   IEEE Transactions on Visualization and Computer Graphics, 15(6), 1291-1298 (2009).
+   Precomputed linear-sRGB matrices distributed via UFRGS supplemental data.
+   Note: No formal SPDX tag is published on the source web page; cited for
+   academic educational reproduction.
+
+Self-hosted Typography
+----------------------
+- Fraunces Variable (@fontsource-variable/fraunces): SIL Open Font License 1.1 (OFL-1.1)
+- Manrope Variable (@fontsource-variable/manrope): SIL Open Font License 1.1 (OFL-1.1)
+
+Core Runtime Libraries
+----------------------
+- Three.js: MIT License
+- Vite: MIT License
